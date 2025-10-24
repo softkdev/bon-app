@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.ChikoOrder" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#FFFFFF</item>
+        <item name="colorPrimaryVariant">#FFFFFF</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="materialButtonStyle">@style/ChikoButton</item>
+    </style>
 
-    <style name="Theme.ChickOrderApp" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="ChikoButton" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">24dp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:fontFamily">@font/doranfnum_regular</item>
+    </style>
+
+    <style name="PersianText" parent="Widget.MaterialComponents.TextView">
+        <item name="android:fontFamily">@font/doranfnum_regular</item>
+        <item name="android:textDirection">rtl</item>
+        <item name="android:gravity">right</item>
+    </style>
+
+    <style name="PersianEditText" parent="Widget.MaterialComponents.TextView">
+        <item name="android:fontFamily">@font/doranfnum_regular</item>
+        <item name="android:textDirection">rtl</item>
+        <item name="android:gravity">right</item>
+    </style>
 </resources>

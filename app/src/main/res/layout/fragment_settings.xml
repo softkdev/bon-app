@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layoutDirection="rtl"
+        android:gravity="start">
+
+        <TextView
+            android:text="تنظیمات"
+            android:textSize="20sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/doranfnum_regular"
+            android:gravity="right"
+            android:layout_marginBottom="16dp" />
+
+
+        <!-- Menu Management Section -->
+        <TextView
+            android:text="مدیریت"
+            android:textSize="16sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/doranfnum_regular"
+            android:gravity="right"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnManageMenu"
+            android:text="مدیریت منو"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/doranfnum_regular"
+            android:layout_marginBottom="8dp" />
+
+
+        <!-- Daily Report Section -->
+        <TextView
+            android:text="گزارش‌ها"
+            android:textSize="16sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/doranfnum_regular"
+            android:gravity="right"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvDailyReport"
+            android:text="گزارش فروش امروز: -"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/doranfnum_regular"
+            android:gravity="right" />
+
+        <TextView
+            android:id="@+id/tvDetailedReport"
+            android:text="جزئیات فروش:"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/doranfnum_regular"
+            android:gravity="right"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:textColor="#333333" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="@android:color/white"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:scrollbars="vertical">
+
+            <TextView
+                android:id="@+id/tvItemBreakdown"
+                android:text="در حال بارگذاری..."
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/doranfnum_regular"
+                android:gravity="right"
+                android:textSize="12sp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="#333333" />
+
+        </ScrollView>
+
+    </LinearLayout>
+</ScrollView>

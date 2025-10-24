@@ -14,42 +14,106 @@ import com.example.chikoorder.databinding.FragmentNewOrderBinding
 class NewOrderFragment : Fragment() {
     private lateinit var vm: NewOrderViewModel
     private var _binding: FragmentNewOrderBinding? = null
-    private val binding get() = _binding!!
+    private val binding
+        get() = _binding!!
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+            inflater: LayoutInflater,
+            container: ViewGroup?,
+            savedInstanceState: Bundle?
+    ): View {
         _binding = FragmentNewOrderBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        vm = ViewModelProvider(this, ViewModelProvider.AndroidViewModelFactory(requireActivity().application))[NewOrderViewModel::class.java]
+        vm =
+                ViewModelProvider(
+                        this,
+                        ViewModelProvider.AndroidViewModelFactory(requireActivity().application)
+                )[NewOrderViewModel::class.java]
 
         // setup menu list
-        val adapter = MenuAdapter(vm.menu)
+        val adapter = MenuAdapter(vm.getMenu())
         binding.recyclerMenu.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerMenu.adapter = adapter
 
         binding.btnRegisterOrder.setOnClickListener {
             val fullName = binding.etFullName.text.toString().trim()
             val phone = binding.etPhone.text.toString().trim()
-            if (fullName.isEmpty()) { Toast.makeText(requireContext(), "نام و نام‌خانوادگی را وارد کنید", Toast.LENGTH_SHORT).show(); return@setOnClickListener }
-            if (phone.length < 9) { Toast.makeText(requireContext(), "شماره تلفن نامعتبر است", Toast.LENGTH_SHORT).show(); return@setOnClickListener }
+            val description = binding.etDescription.text.toString().trim()
+
+            if (fullName.isEmpty()) {
+                Toast.makeText(
+                                requireContext(),
+                                "نام و نام‌خانوادگی را وارد کنید",
+                                Toast.LENGTH_SHORT
+                        )
+                        .show()
+                return@setOnClickListener
+            }
+            if (phone.length < 9) {
+                Toast.makeText(requireContext(), "شماره تلفن نامعتبر است", Toast.LENGTH_SHORT)
+                        .show()
+                return@setOnClickListener
+            }
 
             // collect selected items from adapter
             val items = adapter.getSelectedItems()
-            if (items.isEmpty()) { Toast.makeText(requireContext(), "هیچ غذایی انتخاب نشده", Toast.LENGTH_SHORT).show(); return@setOnClickListener }
+            if (items.isEmpty()) {
+                Toast.makeText(requireContext(), "هیچ غذایی انتخاب نشده", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-            vm.registerOrder(fullName, phone, items) { sent, id ->
+            vm.registerOrder(fullName, phone, items, description) { sent, id ->
                 requireActivity().runOnUiThread {
-                    if (sent) Toast.makeText(requireContext(), "سفارش ثبت شد (فیش #$id) — پیامک ارسال شد", Toast.LENGTH_LONG).show()
-                    else Toast.makeText(requireContext(), "سفارش ثبت شد (فیش #$id) — اما ارسال پیامک موفق نبود", Toast.LENGTH_LONG).show()
+                    if (sent)
+                            Toast.makeText(
+                                            requireContext(),
+                                            "سفارش ثبت شد (فیش #$id) — پیامک ارسال شد",
+                                            Toast.LENGTH_LONG
+                                    )
+                                    .show()
+                    else
+                            Toast.makeText(
+                                            requireContext(),
+                                            "سفارش ثبت شد (فیش #$id) — اما ارسال پیامک موفق نبود",
+                                            Toast.LENGTH_LONG
+                                    )
+                                    .show()
+
+                    // Clear the form and selection after successful order
+                    binding.etFullName.text?.clear()
+                    binding.etPhone.text?.clear()
+                    binding.etDescription.text?.clear()
+                    adapter.clearSelection()
+                    binding.tvTotal.text = "جمع کل: ${formatPrice(0)} تومان"
+
                     (activity as? MainActivity)?.showFragment(1)
                 }
             }
         }
 
         // total calculation observer
-        adapter.onQuantityChanged = { total -> binding.tvTotal.text = "جمع کل: $total تومان" }
+        adapter.onQuantityChanged = { total ->
+            binding.tvTotal.text = "جمع کل: ${formatPrice(total)} تومان"
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Refresh menu when returning to this fragment
+        val adapter = MenuAdapter(vm.getMenu())
+        binding.recyclerMenu.adapter = adapter
+
+        // Re-setup the quantity change listener
+        adapter.onQuantityChanged = { total ->
+            binding.tvTotal.text = "جمع کل: ${formatPrice(total)} تومان"
+        }
+    }
+
+    private fun formatPrice(price: Long): String {
+        return String.format("%,d", price)
     }
 
     override fun onDestroyView() {

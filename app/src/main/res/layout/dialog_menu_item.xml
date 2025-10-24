@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:layoutDirection="rtl"
+    android:gravity="start"
+    android:minWidth="300dp">
+
+    <TextView
+        android:text="اطلاعات آیتم منو"
+        android:textSize="18sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/doranfnum_regular"
+        android:gravity="right"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:text="نام آیتم:"
+        android:textSize="14sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/doranfnum_regular"
+        android:gravity="right"
+        android:layout_marginBottom="4dp" />
+
+    <EditText
+        android:id="@+id/etMenuItemName"
+        android:hint="نام آیتم را وارد کنید"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/doranfnum_regular"
+        android:inputType="text"
+        android:gravity="right"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:text="قیمت (تومان):"
+        android:textSize="14sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/doranfnum_regular"
+        android:gravity="right"
+        android:layout_marginBottom="4dp" />
+
+    <EditText
+        android:id="@+id/etMenuItemPrice"
+        android:hint="قیمت را وارد کنید"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/doranfnum_regular"
+        android:inputType="number"
+        android:gravity="right"
+        android:layout_marginBottom="24dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelMenuItem"
+            android:text="انصراف"
+            android:layout_width="80dp"
+            android:layout_height="40dp"
+            android:fontFamily="@font/doranfnum_regular"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="#FF3B30"
+            android:textColor="@android:color/white"
+            app:cornerRadius="20dp"
+            android:elevation="0dp"
+            style="@style/Widget.MaterialComponents.Button" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveMenuItem"
+            android:text="ذخیره"
+            android:layout_width="80dp"
+            android:layout_height="40dp"
+            android:fontFamily="@font/doranfnum_regular"
+            android:backgroundTint="#34C759"
+            android:textColor="@android:color/white"
+            app:cornerRadius="20dp"
+            android:elevation="0dp"
+            style="@style/Widget.MaterialComponents.Button" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -19,4 +19,7 @@ interface OrderDao {
 
     @Query("SELECT SUM(totalPrice) FROM orders WHERE createdAt BETWEEN :startOfDay AND :endOfDay")
     suspend fun getSalesSumForDay(startOfDay: Long, endOfDay: Long): Long?
+
+    @Query("SELECT * FROM orders WHERE createdAt BETWEEN :startOfDay AND :endOfDay ORDER BY createdAt DESC")
+    suspend fun getOrdersForDay(startOfDay: Long, endOfDay: Long): List<Order>
 }

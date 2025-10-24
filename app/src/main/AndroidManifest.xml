@@ -1,10 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.chikoorder">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Permissions: INTERNET for HTTP SMS gateway; SEND_SMS if you want SmsManager fallback -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Commented: If using SmsManager uncomment and handle runtime permission. -->
-    <!-- <uses-permission android:name="android.permission.SEND_SMS" /> -->
+    <!-- SMS permission for sending order ready notifications -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
 
     <application
         android:name=".ChikoApp"
@@ -15,11 +17,20 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ChikoOrder">
 
-        <activity android:name=".MainActivity" android:exported="true">
+        <activity
+            android:name=".ui.login.LoginActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".MainActivity" android:exported="false" />
+
+        <activity
+            android:name=".ui.menu.MenuManagementActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
     </application>
 </manifest>
