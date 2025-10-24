@@ -1,13 +1,17 @@
 package com.example.chikoorder
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.example.chikoorder.databinding.ActivityMainBinding
+import com.example.chikoorder.ui.login.LoginActivity
 import com.example.chikoorder.ui.neworder.NewOrderFragment
 import com.example.chikoorder.ui.orders.OrdersFragment
 import com.example.chikoorder.ui.settings.SettingsFragment
@@ -17,6 +21,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val SMS_PERMISSION_REQUEST_CODE = 1001
+    private val LOGIN_TIMEOUT_MS = 30L * 24 * 60 * 60 * 1000L // 30 days
+    private var loginTimeoutHandler: Handler? = null
+    private var loginTimeoutRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,6 +53,60 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
+        // Start login timeout
+        startLoginTimeout()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Reset timeout on activity resume
+        startLoginTimeout()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // Cancel timeout when activity is paused
+        cancelLoginTimeout()
+    }
+
+    private fun startLoginTimeout() {
+        // Cancel any existing timeout
+        cancelLoginTimeout()
+
+        loginTimeoutHandler = Handler(Looper.getMainLooper())
+        loginTimeoutRunnable = Runnable {
+            // 30 seconds passed, logout user
+            logoutUser()
+        }
+        loginTimeoutHandler?.postDelayed(loginTimeoutRunnable!!, LOGIN_TIMEOUT_MS)
+    }
+
+    private fun cancelLoginTimeout() {
+        loginTimeoutRunnable?.let { runnable -> loginTimeoutHandler?.removeCallbacks(runnable) }
+        loginTimeoutHandler = null
+        loginTimeoutRunnable = null
+    }
+
+    private fun logoutUser() {
+        // Clear login state
+        val sharedPrefs = getSharedPreferences("login_prefs", MODE_PRIVATE)
+        val editor = sharedPrefs.edit()
+        editor.clear()
+        editor.apply()
+
+        // Show logout message
+        android.widget.Toast.makeText(
+                        this,
+                        "جلسه شما به دلیل عدم فعالیت منقضی شد",
+                        android.widget.Toast.LENGTH_LONG
+                )
+                .show()
+
+        // Navigate to login activity
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 
     fun showFragment(index: Int) {
@@ -140,5 +201,4 @@ class MainActivity : AppCompatActivity() {
                 .setNegativeButton("بعداً") { dialog, _ -> dialog.dismiss() }
                 .show()
     }
-
 }

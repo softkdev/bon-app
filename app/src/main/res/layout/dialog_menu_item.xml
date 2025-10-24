@@ -65,27 +65,31 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelMenuItem"
             android:text="انصراف"
-            android:layout_width="80dp"
-            android:layout_height="40dp"
+            android:layout_width="100dp"
+            android:layout_height="44dp"
             android:fontFamily="@font/doranfnum_regular"
-            android:layout_marginEnd="8dp"
-            android:backgroundTint="#FF3B30"
-            android:textColor="@android:color/white"
-            app:cornerRadius="20dp"
+            android:layout_marginEnd="12dp"
+            android:backgroundTint="@android:color/transparent"
+            android:textColor="#FF3B30"
+            android:strokeColor="#FF3B30"
+            android:strokeWidth="1"
+            app:cornerRadius="22dp"
             android:elevation="0dp"
-            style="@style/Widget.MaterialComponents.Button" />
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveMenuItem"
             android:text="ذخیره"
-            android:layout_width="80dp"
-            android:layout_height="40dp"
+            android:layout_width="100dp"
+            android:layout_height="44dp"
             android:fontFamily="@font/doranfnum_regular"
-            android:backgroundTint="#34C759"
-            android:textColor="@android:color/white"
-            app:cornerRadius="20dp"
+            android:backgroundTint="@android:color/transparent"
+            android:textColor="#34C759"
+            android:strokeColor="#34C759"
+            android:strokeWidth="1"
+            app:cornerRadius="22dp"
             android:elevation="0dp"
-            style="@style/Widget.MaterialComponents.Button" />
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
     </LinearLayout>
 

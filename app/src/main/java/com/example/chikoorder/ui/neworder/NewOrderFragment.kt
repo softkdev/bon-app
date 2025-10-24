@@ -102,13 +102,14 @@ class NewOrderFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // Refresh menu when returning to this fragment
-        val adapter = MenuAdapter(vm.getMenu())
-        binding.recyclerMenu.adapter = adapter
-
-        // Re-setup the quantity change listener
-        adapter.onQuantityChanged = { total ->
-            binding.tvTotal.text = "جمع کل: ${formatPrice(total)} تومان"
+        // Don't recreate adapter to preserve selection state
+        // Just refresh the menu data if needed
+        if (binding.recyclerMenu.adapter == null) {
+            val adapter = MenuAdapter(vm.getMenu())
+            binding.recyclerMenu.adapter = adapter
+            adapter.onQuantityChanged = { total ->
+                binding.tvTotal.text = "جمع کل: ${formatPrice(total)} تومان"
+            }
         }
     }
 

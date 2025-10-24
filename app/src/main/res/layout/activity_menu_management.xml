@@ -44,11 +44,13 @@
         android:layout_height="48dp"
         android:fontFamily="@font/doranfnum_regular"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#007AFF"
-        android:textColor="@android:color/white"
+        android:backgroundTint="@android:color/transparent"
+        android:textColor="#007AFF"
+        android:strokeColor="#007AFF"
+        android:strokeWidth="1"
         app:cornerRadius="12dp"
         android:elevation="0dp"
-        style="@style/Widget.MaterialComponents.Button" />
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMenuItems"
@@ -63,11 +65,13 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:fontFamily="@font/doranfnum_regular"
-        android:backgroundTint="#34C759"
-        android:textColor="@android:color/white"
+        android:backgroundTint="@android:color/transparent"
+        android:textColor="#34C759"
+        android:strokeColor="#34C759"
+        android:strokeWidth="1"
         app:cornerRadius="12dp"
         android:elevation="0dp"
         android:layout_marginTop="16dp"
-        style="@style/Widget.MaterialComponents.Button" />
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
 </LinearLayout>
